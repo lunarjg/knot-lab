@@ -7,10 +7,11 @@ version tags remain development notes.
 
 ## Quieter interface chrome (Claude Code, unreleased)
 
-- Diagram properties such as Alternating diagram and A-adequate are quiet text with a status dot instead of tinted pills. A property that holds has an accent dot and ink text; one that does not is muted.
-- Native controls follow the theme: in dark mode checkboxes, range tracks and scrollbars were drawn light.
-- One title weight of 600 instead of 700, no tight tracking on the 18px app name, and the stray 13.5px and 11.5px sizes moved onto the 12/14px scale.
-- Buttons, text fields and inspector tabs share one 10px corner radius. Gaps in the toolbar dock, file actions, tabs and button rows are on the 4px scale, and the full-screen view menu rows match the 44px touch height used everywhere else.
+- Diagram properties such as Alternating diagram and A-adequate are 13px text with a status dot instead of tinted pills. A property that holds has a filled accent dot and ink text; one that does not has a hollow ring and muted text, so the two differ in shape as well as colour. Notes such as "Open curves excluded from calculations" and "Disconnected pieces" have no dot, and a decomposition genus that disagrees with g<sub>T</sub>(D) is shown in the warning colour. The dot keeps its size and stays beside the first line when a label wraps.
+- Native controls follow the theme. In dark mode checkboxes, range tracks, scrollbars and the Research batch box were drawn light; the batch box showed light text on white (1.21:1) and now has the app's input styling.
+- Title weight 600 instead of 700, no tight tracking on the 18px app name, and the stray 13.5px and 11.5px sizes moved onto the 12/14px scale.
+- Buttons, text fields, inspector tabs and the Research block buttons and table share one 10px corner radius. Gaps in the toolbar dock, file actions, tabs and button rows are on the 4px scale, and the full-screen view menu rows are 44px at every width.
+- The selection handles and menu keep clear of the dock at its new height (66px, or 128px with the tool options showing); the old allowance of 60 and 102 already let the menu cover the bottom of the options row.
 - "writhe w(D)" in the inspector reads "Writhe w(D)", like its neighbours. Refresh the offline cache.
 
 ## v21 — Reduce drag catch-up delay (2026-10-27)

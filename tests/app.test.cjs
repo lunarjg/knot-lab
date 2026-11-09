@@ -261,6 +261,18 @@ console.log('Import PD, Save and Fit share the row with Open files, and the view
 }
 console.log('Full screen hides the header, the tabs, the view bar and the inspector, and the toolbar keeps the way out: PASS');
 
+// A property that holds, one that does not, and a note are three different
+// things in the inspector, so the note must not read as a property that failed.
+{
+ const p=boot(),api=p.ctx.knotLab;api.importPD('[[1,5,2,4],[3,1,4,6],[5,3,6,2]]');
+ const s=api.serialize();s.open=[[[10,10],[60,40]]];api.openTab(api.deserialize(s),'with open');p.flush();
+ const html=p.ids.get('flags').innerHTML;
+ assert(html.includes('<span class="flag on">Alternating diagram</span>'),html);
+ assert(/<span class="flag note">Open curves excluded from calculations: 1<\/span>/.test(html),html);
+ assert(!/class="flag (on )?(false|true)/.test(html),'no stray boolean in the class list');
+}
+console.log('Diagram flags tell a property that holds from a note: PASS');
+
 // The "+" tab lives inside the scrollable tab strip itself, immediately
 // after the last tab, not as a fixed button outside it — so it always
 // stays right after the last tab and scrolls together with them.

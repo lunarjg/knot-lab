@@ -55,6 +55,7 @@ For other static hosting providers, publish the contents of `dist` at the site r
 - **Import PD**: replace the current diagram with a PD code; Undo restores the previous diagram.
 - Drag the inspector's left handle to resize it. Drag it to the right edge and release to hide the panel.
 - Use the arrow on the right edge to reopen the inspector.
+- Under the diagram quantities, each property is listed with a dot: filled when it holds, a hollow ring when it does not. Notes such as open curves left out of the calculations have no dot.
 
 The Eraser has three modes, cycled with <kbd>E</kbd>: **Erase strand** removes one strand between crossings or endpoints, **Erase segment** rubs out only what the cursor covers, and **Erase curve** removes the whole curve under the pointer — the way to take one component off a link without disturbing the others. Hovering in that mode highlights the entire curve that would go. Its options bar also carries **Clear all**, so emptying the canvas does not need the inspector; that is one undo step, the same as the inspector's button.
 

@@ -92,7 +92,7 @@ body{overscroll-behavior:none}
 .empty strong{display:block;color:var(--ink);font-size:18px;font-weight:600;margin-bottom:4px}
 
 aside{overflow:auto;padding:14px 14px 30px}
-h1{font-size:20px;line-height:1.25;margin:0;font-weight:600}
+h1{font-size:19px;line-height:1.25;margin:2px 0 2px;font-weight:600}
 .lede{color:var(--muted);margin:0 0 14px;font-size:13px}
 section{border-top:1px solid var(--rule);padding:14px 0}
 h2{font-size:14px;font-weight:600;margin:0 0 10px;color:var(--ink)}
@@ -105,10 +105,13 @@ dl.inv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
 dl.inv dt{color:var(--muted)}
 dl.inv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .flags{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
-.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.flag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rule)}
+.flag{display:inline-flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+.flag::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--muted)}
 .flag.on{color:var(--ink)}
-.flag.on::before{background:var(--accent)}
+.flag.on::before{background:var(--accent);box-shadow:none}
+.flag.note::before{display:none}
+.flag.warn{color:var(--warn)}
+.flag.warn::before{background:var(--warn);box-shadow:none}
 .row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .row label{flex:1;min-width:0}
 .row output{min-width:64px;text-align:right;font-size:13px}
@@ -241,7 +244,7 @@ h2{font-size:15px}
 .full-view-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .stage-full #viewChoices{display:none;width:100%;padding:0;gap:0;border:0;border-radius:0;max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
 .stage-full .full-view-toggle[aria-expanded="true"] + #viewChoices{display:flex;flex-direction:column}
-.stage-full #viewChoices button{flex:none;min-height:44px;border-top:1px solid var(--rule);border-radius:0;padding:10px 16px;text-align:left;color:var(--ink);touch-action:manipulation}
+.stage-full #viewChoices button{flex:none;display:flex;align-items:center;min-height:44px;border-top:1px solid var(--rule);border-radius:0;padding:0 16px;text-align:left;color:var(--ink);touch-action:manipulation}
 .stage-full #viewChoices button[aria-pressed="true"]{display:none}
 .stage-full #viewChoices button:hover,.stage-full .full-view-toggle:hover{background:var(--bg)}
 .stage-full #viewMenu button:focus-visible{outline-offset:-3px}
@@ -2139,7 +2142,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   // screen position of the resize handle: just outside the selection's
   // bottom-right corner, kept clear of the dock and the canvas edges
   function scaleHandlePos() {
-    const b = selBox(), dockH = ($('toolopts').hidden ? 60 : 102) + 16;
+    const b = selBox(), dockH = ($('toolopts').hidden ? 66 : 128) + 16;
     return {
       x: Math.max(24, Math.min(W - 24, b.x1 * view.s + view.ox + 20)),
       y: Math.max(dockH + 12, Math.min(H - 34, b.y1 * view.s + view.oy + 20))
@@ -2154,7 +2157,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function rotateHandlePos() {
     const b = selBox(), top = b.y0 * view.s + view.oy - 10, bottom = b.y1 * view.s + view.oy + 10;
     const x = Math.max(24, Math.min(W - 24, (b.x0 + b.x1) / 2 * view.s + view.ox));
-    const dockH = ($('toolopts').hidden ? 60 : 102) + 16;
+    const dockH = ($('toolopts').hidden ? 66 : 128) + 16;
     if (top - 30 >= dockH) return { x, y: top - 30, side: 'top', edge: top };
     if (bottom + 30 <= H - 34) return { x, y: bottom + 30, side: 'bottom', edge: bottom };
     return { x: Math.min(W - 24, x + 40), y: Math.max(dockH, Math.min(H - 40, (top + bottom) / 2)), side: 'inside', edge: Math.max(dockH, Math.min(H - 40, (top + bottom) / 2)) };
@@ -2185,7 +2188,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   }
   function positionMenu() {
     const m = $('selmenu'); if (m.hidden) return;
-    const mw = m.offsetWidth, mh = m.offsetHeight, dockH = ($('toolopts').hidden ? 60 : 102) + 16;
+    const mw = m.offsetWidth, mh = m.offsetHeight, dockH = ($('toolopts').hidden ? 66 : 128) + 16;
     let cx, top, bottom, side = 'none', hx = null;
     if (sel) { const b = selBox(); cx = (b.x0 + b.x1) / 2 * view.s + view.ox; top = b.y0 * view.s + view.oy; bottom = b.y1 * view.s + view.oy; const h = rotateHandlePos(); side = h.side; hx = h.x; }
     else { cx = pasteAt.x * view.s + view.ox; top = bottom = pasteAt.y * view.s + view.oy; }
@@ -2455,9 +2458,9 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       flags.push([a.sA.adequate ? 'A-adequate' : 'Not A-adequate', a.sA.adequate]);
       flags.push([a.sB.adequate ? 'B-adequate' : 'Not B-adequate', a.sB.adequate]);
     }
-    if (a.k > 1) flags.push([`Disconnected pieces: ${a.k}`, false]);
-    if (S.open.length) flags.push([`Open curves excluded from calculations: ${S.open.length}`, false]);
-    $('flags').innerHTML = flags.map(([t, on]) => `<span class="flag${on ? ' on' : ''}">${t}</span>`).join('');
+    if (a.k > 1) flags.push([`Disconnected pieces: ${a.k}`, 'note']);
+    if (S.open.length) flags.push([`Open curves excluded from calculations: ${S.open.length}`, 'note']);
+    $('flags').innerHTML = flags.map(([t, on]) => `<span class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
     let pdText = '';
     if (a.c) { pdText = '[' + a.pd.map(x => '[' + x.join(',') + ']').join(',') + ']'; if (a.free) pdText += `\n# Components without crossings omitted from PD code: ${a.free}`; }
     $('pd').value = S.comps.length ? (pdText || 'No crossings') : '';
@@ -2632,8 +2635,8 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     const flags = [], cycle = doubledCycle(g);
     if (d.alternating) flags.push(['Alternating: G is one vertex per piece', true]);
     if (cycle) flags.push([`G is the doubled cycle C\u00b2 of length ${cycle}`, true]);
-    if (info.genus !== null) flags.push([info.genus === analysis.gT ? 'Agrees with g\u209c(D)' : `Disagrees with g\u209c(D) = ${fmt(analysis.gT)}`, info.genus === analysis.gT]);
-    $('adFlags').innerHTML = flags.map(([t, on]) => `<span class="flag${on ? ' on' : ''}">${t}</span>`).join('');
+    if (info.genus !== null) flags.push([info.genus === analysis.gT ? 'Agrees with g\u209c(D)' : `Disagrees with g\u209c(D) = ${fmt(analysis.gT)}`, info.genus === analysis.gT || 'warn']);
+    $('adFlags').innerHTML = flags.map(([t, on]) => `<span class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
     $('adNote').textContent = d.alternating
       ? 'No nonalternating edges, so there are no decomposition curves and G is a single vertex for each connected piece of D.'
       : `${plural(g.curves, 'curve')} bound ${plural(d.regions.length, 'alternating region')}. Switch the view above the canvas to Alt. decomposition to see them.`;
