@@ -11,7 +11,7 @@ version tags remain development notes.
 - Native controls follow the theme. In dark mode checkboxes, range tracks, scrollbars and the Research batch box were drawn light; the batch box showed light text on white (1.21:1) and now has the app's input styling.
 - Title weight 600 instead of 700, no tight tracking on the 18px app name, and the stray 13.5px and 11.5px sizes moved onto the 12/14px scale.
 - Standalone buttons, the PD and braid fields, inspector tabs and the Research block buttons, table and batch box share one 10px corner radius; buttons inside a segmented control and the small Research filter fields keep their 7px. Gaps in the toolbar dock, file actions, tabs and button rows are on the 4px scale, and the full-screen view menu rows are 44px at every width.
-- The selection handles and menu keep clear of the dock by measuring where it ends. A fixed allowance (60px, or 102px with the tool options showing) let the menu cover the bottom of the options row, and in full screen, where the dock sits lower, put the rotate handle underneath it on a phone.
+- The selection handles and menu keep clear of the dock by measuring where it ends. A fixed allowance (60px, or 102px with the tool options showing) let the menu cover the bottom of the options row, and in full screen, where the dock sits lower, put the rotate handle underneath it on a phone. When the selection itself runs under the dock, the rotate handle and the menu go below the dock rather than below the selection.
 - "writhe w(D)" in the inspector reads "Writhe w(D)", like its neighbours. Refresh the offline cache.
 
 ## v21 — Reduce drag catch-up delay (2026-10-27)
