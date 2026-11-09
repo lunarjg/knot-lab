@@ -8,7 +8,7 @@ function boot(saved,narrow=true,Worker,preferences,storage,MessageChannel){
   addEventListener(k,f){(this.events[k]??=[]).push(f)}
   setAttribute(k,v){this.attrs[k]=String(v)} removeAttribute(k){delete this.attrs[k]} getAttribute(k){return this.attrs[k]}
   querySelector(q){return this.children.find(x=>x.classList.contains(q.slice(1)))||new El()}
-  getBoundingClientRect(){return {left:0,top:0,width:this.id==='inspector'?parseFloat(doc.documentElement.style['--panel-width']||'400'):(narrow?768:1400),height:900}}
+  getBoundingClientRect(){if(this.id==='dock')return {left:0,top:12,width:400,height:ids.get('toolopts').hidden?54:116};return {left:0,top:0,width:this.id==='inspector'?parseFloat(doc.documentElement.style['--panel-width']||'400'):(narrow?768:1400),height:900}}
   getContext(){return new Proxy({beginPath:()=>paths.push([]),moveTo:(x,y)=>paths.at(-1).push({x,y,move:true}),lineTo:(x,y)=>paths.at(-1).push({x,y,move:false}),arc:(...a)=>{assert(a.every(Number.isFinite));arcs.push(a)},measureText:t=>({width:t.length*8}),fillText:function(txt,x,y){assert(Number.isFinite(x)&&Number.isFinite(y));texts.push(String(txt))},fill:function(){fills.push({style:this.fillStyle,alpha:this.globalAlpha});paints.push({type:'fill'})},stroke:function(){strokes.push(this.strokeStyle);paints.push({type:'stroke',path:paths.at(-1)})}},{get:(t,k)=>t[k]||((...a)=>{for(const x of a)if(typeof x==='number')assert(Number.isFinite(x),'Non-finite canvas '+k);}),set:(t,k,v)=>{t[k]=v;return true}})}
   focus(){doc.activeElement=this} blur(){if(doc.activeElement===this)doc.activeElement=doc.body} scrollIntoView(){} appendChild(x){this.children.push(x)} replaceChildren(...xs){this.children=xs} remove(){} select(){} setPointerCapture(){} releasePointerCapture(){} contains(e){return e===this} click(){if(this.onclick)this.onclick({target:this});}
  }
@@ -260,6 +260,22 @@ console.log('Import PD, Save and Fit share the row with Open files, and the view
  assert(html.indexOf('id="fullBtn"')<html.indexOf('<div class="toolopts"'));
 }
 console.log('Full screen hides the header, the tabs, the view bar and the inspector, and the toolbar keeps the way out: PASS');
+
+// A property that holds, one that does not, and a note are three different
+// things in the inspector, so the note must not read as a property that failed.
+{
+ const p=boot(),api=p.ctx.knotLab;api.importPD('[[1,5,2,4],[3,1,4,6],[5,3,6,2]]');
+ const s=api.serialize();s.open=[[[10,10],[60,40]]];api.openTab(api.deserialize(s),'with open');p.flush();
+ const html=p.ids.get('flags').innerHTML;
+ assert(html.includes('<span class="flag on">Alternating diagram</span>'),html);
+ assert(/<span class="flag note">Open curves excluded from calculations: 1<\/span>/.test(html),html);
+ assert(!/class="flag (on )?(false|true)/.test(html),'no stray boolean in the class list');
+ // A property that fails keeps the plain class, with neither the on nor the note look.
+ api.openTab(vm.runInContext('KC.fromCurves3D(KC.braidCurves([1,2,1,2]),440)',p.ctx),'mixed');p.flush();
+ const mixed=p.ids.get('flags').innerHTML;
+ assert(mixed.includes('<span class="flag">Non-alternating diagram</span>'),mixed);
+}
+console.log('Diagram flags tell a property that holds from a note: PASS');
 
 // The "+" tab lives inside the scrollable tab strip itself, immediately
 // after the last tab, not as a fixed button outside it — so it always

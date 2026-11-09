@@ -20,6 +20,7 @@
   --c0:#C24A12; --c1:#1F55C6; --c2:#17813F; --c3:#8B2FC9; --c4:#A86A06; --c5:#0F7A86; --c6:#C0206A; --c7:#55771A; --c8:#5B3FD1; --c9:#9C4A2F;
   --sans:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -28,6 +29,7 @@
     --accent:#62C7A8; --accent-soft:#1B3A33; --warn:#FF8F84; --warn-soft:#3A1E1C;
     --chordA:#62C7A8; --chordB:#D08BE3;
     --c0:#FF8A4C; --c1:#7FA6FF; --c2:#5FD18A; --c3:#C98BFF; --c4:#F2C14E; --c5:#4FD3DF; --c6:#FF7DB3; --c7:#B5DA5C; --c8:#A59BFF; --c9:#E7A07F;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
@@ -36,6 +38,7 @@
   --accent:#62C7A8; --accent-soft:#1B3A33; --warn:#FF8F84; --warn-soft:#3A1E1C;
   --chordA:#62C7A8; --chordB:#D08BE3;
   --c0:#FF8A4C; --c1:#7FA6FF; --c2:#5FD18A; --c3:#C98BFF; --c4:#F2C14E; --c5:#4FD3DF; --c6:#FF7DB3; --c7:#B5DA5C; --c8:#A59BFF; --c9:#E7A07F;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -50,9 +53,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .seg.views button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
 .views .brief{display:none}
-.iconbtn{border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.iconbtn{border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:6px 11px;cursor:pointer;color:var(--ink)}
 .iconbtn:hover{border-color:var(--muted)}
-.dock{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:3;max-width:calc(100% - 20px)}
+.dock{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;max-width:calc(100% - 20px)}
 .toolbar{display:flex;align-items:center;gap:2px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:4px;box-shadow:0 6px 18px -10px color-mix(in srgb,var(--ink) 45%,transparent)}
 .toolbar button{width:40px;height:38px;display:grid;place-items:center;border:0;background:transparent;border-radius:10px;color:var(--muted);cursor:pointer}
 .toolbar button:hover{color:var(--ink);background:var(--bg)}
@@ -65,7 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .toolopt .iconbtn{white-space:nowrap;padding:4px 10px}
 .toolopt .iconbtn.danger{color:var(--warn)}
 .toolopt[hidden]{display:none}
-.inline{display:inline-flex;align-items:center;gap:7px;color:var(--muted);white-space:nowrap}
+.inline{display:inline-flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap}
 .inline[hidden]{display:none}
 .seg.sub{border:0;padding:0;background:transparent}
 .seg.sub button{padding:4px 10px;font-size:13px}
@@ -86,24 +89,29 @@ body{overscroll-behavior:none}
 .toast.info{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .empty{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;color:var(--muted);text-align:center;padding:20px}
-.empty strong{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
+.empty strong{display:block;color:var(--ink);font-size:18px;font-weight:600;margin-bottom:4px}
 
 aside{overflow:auto;padding:14px 14px 30px}
-h1{font-size:19px;line-height:1.25;margin:2px 0 2px;font-weight:700;letter-spacing:-.01em}
+h1{font-size:19px;line-height:1.25;margin:2px 0 2px;font-weight:600}
 .lede{color:var(--muted);margin:0 0 14px;font-size:13px}
 section{border-top:1px solid var(--rule);padding:14px 0}
-h2{font-size:13.5px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+h2{font-size:14px;font-weight:600;margin:0 0 10px;color:var(--ink)}
 .formula{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 14px 12px;margin-bottom:12px}
 .formula .lhs{font-size:13px;color:var(--muted)}
-.formula .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-.formula .calc{font-variant-numeric:tabular-nums;margin-top:4px;font-size:13.5px}
+.formula .big{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.formula .calc{font-variant-numeric:tabular-nums;margin-top:4px;font-size:14px}
 .formula .note{font-size:12px;color:var(--muted);margin-top:6px}
-dl.inv{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0}
+dl.inv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
 dl.inv dt{color:var(--muted)}
 dl.inv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.flag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
-.flag.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.flags{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.flag{display:inline-flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+.flag::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.flag.on{color:var(--ink)}
+.flag.on::before{background:var(--accent);box-shadow:none}
+.flag.note::before{display:none}
+.flag.warn{color:var(--warn)}
+.flag.warn::before{background:var(--warn);box-shadow:none}
 .row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .row label{flex:1;min-width:0}
 .row output{min-width:64px;text-align:right;font-size:13px}
@@ -114,22 +122,22 @@ input[type=range]{width:130px;accent-color:var(--accent)}
 input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0;cursor:pointer}
 .chk span small{display:block;color:var(--muted);font-size:12px}
-.btns{display:flex;flex-wrap:wrap;gap:6px}
-.btns button{border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:6px 10px;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:6px 10px;cursor:pointer}
 .btns button:hover{border-color:var(--muted)}
-.braid{display:flex;gap:6px;margin-top:8px}
-.braid input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:6px 10px}
-.braid button{border:0;background:var(--ink);color:var(--paper);border-radius:9px;padding:6px 12px;cursor:pointer;font-weight:500}
+.braid{display:flex;gap:8px;margin-top:8px}
+.braid input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:6px 10px}
+.braid button{border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:500}
 .invariant-value{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap;margin:6px 0}
 h3{font-size:14px;margin:14px 0 6px}
 #invariantResults dd{overflow-wrap:anywhere;max-width:150px}
 #invariantResults a,details a{color:var(--accent)}
 button:disabled{opacity:.5;cursor:default}
 .small{font-size:12px;color:var(--muted);margin:6px 0 0}
-textarea.pd{width:100%;height:92px;resize:vertical;border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:8px;font-family:var(--mono);font-size:12px;line-height:1.45}
+textarea.pd{width:100%;height:92px;resize:vertical;border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:8px;font-family:var(--mono);font-size:12px;line-height:1.45}
 .help p{margin:0 0 6px;color:var(--muted);font-size:13px}
 .help b{color:var(--ink);font-weight:600}
-kbd{font-family:var(--mono);font-size:11.5px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:var(--paper);color:var(--ink)}
+kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:var(--paper);color:var(--ink)}
 @media (max-width: 860px){
   .app{grid-template-columns:1fr;height:auto}
   .stage{height:78vh;padding:10px}
@@ -143,7 +151,7 @@ body{font-size:16px}
 .app{height:100dvh;grid-template-columns:minmax(0,1fr) var(--panel-width,360px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .stage{height:auto;min-height:0;padding:12px}
 .apphead{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
-.apphead strong{font-size:18px;white-space:nowrap;letter-spacing:-.04em}
+.apphead strong{font-size:18px;font-weight:600;white-space:nowrap}
 .save-status{font-size:12px;color:var(--muted);margin-left:auto}
 .apphead .iconbtn{flex-shrink:0}
 .bar{gap:8px}
@@ -189,7 +197,7 @@ h2{font-size:15px}
 @media(max-width:600px){
  .stage{padding:8px}
  .apphead{gap:6px;margin-bottom:8px;flex-wrap:wrap}
- .apphead strong{font-size:17px}
+ .apphead strong{font-size:16px}
  .save-status{order:3;flex-basis:100%;font-size:12px}
  .apphead .iconbtn{margin-left:auto}
  .fileacts{flex:1;justify-content:flex-end}
@@ -210,7 +218,7 @@ h2{font-size:15px}
  .dock{max-width:calc(100% - 12px);top:8px}
 }
 
-.document-tabs{display:flex;align-items:stretch;gap:6px;margin:0 0 10px;min-width:0;flex-shrink:0}
+.document-tabs{display:flex;align-items:stretch;gap:8px;margin:0 0 12px;min-width:0;flex-shrink:0}
 .tab-list{display:flex;align-items:stretch;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;min-width:0;flex:1;padding-bottom:3px}
 .document-tab{display:flex;align-items:center;flex:0 0 auto;max-width:240px;min-width:130px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);overflow:hidden}
 .document-tab.is-active{background:var(--paper);border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
@@ -224,19 +232,19 @@ h2{font-size:15px}
 .new-tab:hover{background:var(--bg);color:var(--ink);border-color:var(--rule)}
 .new-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .document-tabs>.iconbtn{flex-shrink:0}
-.fileacts{display:flex;align-items:stretch;gap:6px;flex-shrink:0}
+.fileacts{display:flex;align-items:stretch;gap:8px;flex-shrink:0}
 /* Full screen keeps the existing views in a compact disclosure at the top left. */
 .full-view-toggle{display:none}
 .stage-full .apphead,.stage-full .document-tabs{display:none}
 .stage-full .stage{padding:0}
 .stage-full .canvaswrap{border:0;border-radius:0}
-.stage-full #viewMenu{position:absolute;top:10px;left:10px;z-index:6;display:block;width:210px;max-width:calc(100% - 20px);margin:0;border:1px solid var(--rule);border-radius:12px;background:var(--paper);box-shadow:0 6px 18px -10px color-mix(in srgb,var(--ink) 45%,transparent);overflow:hidden}
-.stage-full .full-view-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 14px;border:0;background:transparent;text-align:left;cursor:pointer;touch-action:manipulation;font-weight:500}
+.stage-full #viewMenu{position:absolute;top:12px;left:12px;z-index:6;display:block;width:212px;max-width:calc(100% - 24px);margin:0;border:1px solid var(--rule);border-radius:12px;background:var(--paper);box-shadow:0 6px 18px -10px color-mix(in srgb,var(--ink) 45%,transparent);overflow:hidden}
+.stage-full .full-view-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 16px;border:0;background:transparent;text-align:left;cursor:pointer;touch-action:manipulation;font-weight:500}
 .full-view-toggle svg{flex:none;transition:transform .15s}
 .full-view-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .stage-full #viewChoices{display:none;width:100%;padding:0;gap:0;border:0;border-radius:0;max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
 .stage-full .full-view-toggle[aria-expanded="true"] + #viewChoices{display:flex;flex-direction:column}
-.stage-full #viewChoices button{flex:none;min-height:46px;border-top:1px solid var(--rule);border-radius:0;padding:10px 14px;text-align:left;color:var(--ink);touch-action:manipulation}
+.stage-full #viewChoices button{flex:none;display:flex;align-items:center;min-height:44px;border-top:1px solid var(--rule);border-radius:0;padding:0 16px;text-align:left;color:var(--ink);touch-action:manipulation}
 .stage-full #viewChoices button[aria-pressed="true"]{display:none}
 .stage-full #viewChoices button:hover,.stage-full .full-view-toggle:hover{background:var(--bg)}
 .stage-full #viewMenu button:focus-visible{outline-offset:-3px}
@@ -253,7 +261,7 @@ h2{font-size:15px}
 .panelhead h1{font-size:18px}
 .panel-top{position:sticky;top:-14px;z-index:2;padding-top:14px;background:var(--panel)}
 .panel-nav{display:flex;gap:4px;padding:8px 0 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
-.panel-nav button{flex:1;min-width:0;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.panel-nav button{flex:1;min-width:0;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
 .panel-nav button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
 .inspector-scroll section{padding:18px 0}
 .inspector-scroll section:first-child{border-top:0}
@@ -306,7 +314,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </div>
     <div class="canvaswrap" id="wrap" role="tabpanel" aria-label="Current knot diagram">
       <canvas id="cv"></canvas>
-      <div class="dock">
+      <div class="dock" id="dock">
         <div class="toolbar" role="toolbar" aria-label="Tools">
           <button data-tool="draw" aria-pressed="true" title="Pen (D)" aria-label="Pen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z"/><path d="M13.8 7l3.2 3.2"/></svg></button>
           <button data-tool="erase" aria-pressed="false" title="Eraser (E)" aria-label="Eraser"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 19.5h11"/><path d="M4.6 14.6l8.8-8.8a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8l-7.6 7.6a2 2 0 0 1-1.4.6H9.3a2 2 0 0 1-1.4-.6l-3.3-3.3a1 1 0 0 1 0-1.2z"/><path d="M9 10.2l5.1 5.1"/></svg></button>
@@ -389,7 +397,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <dt>Crossings c(D)</dt><dd id="vc">0</dd>
         <dt>All-A state circles s<sub>A</sub>(D)</dt><dd id="vsA">0</dd>
         <dt>All-B state circles s<sub>B</sub>(D)</dt><dd id="vsB">0</dd>
-        <dt>writhe w(D)</dt><dd id="vw">0</dd>
+        <dt>Writhe w(D)</dt><dd id="vw">0</dd>
         <dt>Seifert circles s(D)</dt><dd id="vs">0</dd>
         <dt>Canonical Seifert surface genus</dt><dd id="vg">0</dd>
       </dl>
@@ -2131,10 +2139,17 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     const m = sel.xf;
     sel.xf = { a: k * m.a, b: k * m.b, c: k * m.c, d: k * m.d, e: k * (m.e - cx) + cx, f: k * (m.f - cy) + cy };
   }
+  // How far down the canvas the floating dock reaches, plus a margin. It is
+  // measured: its height follows the tool options, and full screen moves it
+  // down below the view menu, where a fixed allowance put handles under it.
+  function dockClearance() {
+    const d = $('dock').getBoundingClientRect(), c = cv.getBoundingClientRect();
+    return d.top + d.height - c.top + 16;
+  }
   // screen position of the resize handle: just outside the selection's
   // bottom-right corner, kept clear of the dock and the canvas edges
   function scaleHandlePos() {
-    const b = selBox(), dockH = ($('toolopts').hidden ? 60 : 102) + 16;
+    const b = selBox(), dockH = dockClearance();
     return {
       x: Math.max(24, Math.min(W - 24, b.x1 * view.s + view.ox + 20)),
       y: Math.max(dockH + 12, Math.min(H - 34, b.y1 * view.s + view.oy + 20))
@@ -2149,9 +2164,11 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function rotateHandlePos() {
     const b = selBox(), top = b.y0 * view.s + view.oy - 10, bottom = b.y1 * view.s + view.oy + 10;
     const x = Math.max(24, Math.min(W - 24, (b.x0 + b.x1) / 2 * view.s + view.ox));
-    const dockH = ($('toolopts').hidden ? 60 : 102) + 16;
+    const dockH = dockClearance();
     if (top - 30 >= dockH) return { x, y: top - 30, side: 'top', edge: top };
-    if (bottom + 30 <= H - 34) return { x, y: bottom + 30, side: 'bottom', edge: bottom };
+    // below, but never under the dock when the selection itself runs under it
+    const under = Math.max(dockH, bottom + 30);
+    if (under <= H - 34) return { x, y: under, side: 'bottom', edge: bottom };
     return { x: Math.min(W - 24, x + 40), y: Math.max(dockH, Math.min(H - 40, (top + bottom) / 2)), side: 'inside', edge: Math.max(dockH, Math.min(H - 40, (top + bottom) / 2)) };
   }
   function onRotateHandle(e) {
@@ -2180,12 +2197,13 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   }
   function positionMenu() {
     const m = $('selmenu'); if (m.hidden) return;
-    const mw = m.offsetWidth, mh = m.offsetHeight, dockH = ($('toolopts').hidden ? 60 : 102) + 16;
-    let cx, top, bottom, side = 'none', hx = null;
-    if (sel) { const b = selBox(); cx = (b.x0 + b.x1) / 2 * view.s + view.ox; top = b.y0 * view.s + view.oy; bottom = b.y1 * view.s + view.oy; const h = rotateHandlePos(); side = h.side; hx = h.x; }
+    const mw = m.offsetWidth, mh = m.offsetHeight, dockH = dockClearance();
+    let cx, top, bottom, side = 'none', hx = null, hy = null;
+    if (sel) { const b = selBox(); cx = (b.x0 + b.x1) / 2 * view.s + view.ox; top = b.y0 * view.s + view.oy; bottom = b.y1 * view.s + view.oy; const h = rotateHandlePos(); side = h.side; hx = h.x; hy = h.y; }
     else { cx = pasteAt.x * view.s + view.ox; top = bottom = pasteAt.y * view.s + view.oy; }
     let x = Math.max(8, Math.min(W - mw - 8, cx - mw / 2)), y;
-    const above = top - mh - (side === 'top' ? 58 : 14), below = bottom + (side === 'bottom' ? 58 : 14);
+    // below the rotate handle where it sits, which the dock can push lower than the selection
+    const above = top - mh - (side === 'top' ? 58 : 14), below = side === 'bottom' ? hy + 28 : Math.max(dockH, bottom + 14);
     if (above >= dockH) y = above;
     else if (below + mh <= H - 30) y = below;
     else {
@@ -2450,9 +2468,9 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       flags.push([a.sA.adequate ? 'A-adequate' : 'Not A-adequate', a.sA.adequate]);
       flags.push([a.sB.adequate ? 'B-adequate' : 'Not B-adequate', a.sB.adequate]);
     }
-    if (a.k > 1) flags.push([`Disconnected pieces: ${a.k}`, false]);
-    if (S.open.length) flags.push([`Open curves excluded from calculations: ${S.open.length}`, false]);
-    $('flags').innerHTML = flags.map(([t, on]) => `<span class="flag${on ? ' on' : ''}">${t}</span>`).join('');
+    if (a.k > 1) flags.push([`Disconnected pieces: ${a.k}`, 'note']);
+    if (S.open.length) flags.push([`Open curves excluded from calculations: ${S.open.length}`, 'note']);
+    $('flags').innerHTML = flags.map(([t, on]) => `<span class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
     let pdText = '';
     if (a.c) { pdText = '[' + a.pd.map(x => '[' + x.join(',') + ']').join(',') + ']'; if (a.free) pdText += `\n# Components without crossings omitted from PD code: ${a.free}`; }
     $('pd').value = S.comps.length ? (pdText || 'No crossings') : '';
@@ -2627,8 +2645,8 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     const flags = [], cycle = doubledCycle(g);
     if (d.alternating) flags.push(['Alternating: G is one vertex per piece', true]);
     if (cycle) flags.push([`G is the doubled cycle C\u00b2 of length ${cycle}`, true]);
-    if (info.genus !== null) flags.push([info.genus === analysis.gT ? 'Agrees with g\u209c(D)' : `Disagrees with g\u209c(D) = ${fmt(analysis.gT)}`, info.genus === analysis.gT]);
-    $('adFlags').innerHTML = flags.map(([t, on]) => `<span class="flag${on ? ' on' : ''}">${t}</span>`).join('');
+    if (info.genus !== null) flags.push([info.genus === analysis.gT ? 'Agrees with g\u209c(D)' : `Disagrees with g\u209c(D) = ${fmt(analysis.gT)}`, info.genus === analysis.gT || 'warn']);
+    $('adFlags').innerHTML = flags.map(([t, on]) => `<span class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
     $('adNote').textContent = d.alternating
       ? 'No nonalternating edges, so there are no decomposition curves and G is a single vertex for each connected piece of D.'
       : `${plural(g.curves, 'curve')} bound ${plural(d.regions.length, 'alternating region')}. Switch the view above the canvas to Alt. decomposition to see them.`;
