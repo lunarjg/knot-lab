@@ -1,4 +1,4 @@
-.research-positive{color:var(--accent);font-weight:650}
+.research-positive{color:var(--accent);font-weight:600}
 #pageResearch h2{font-size:18px}#pageResearch .inv{grid-template-columns:minmax(0,1fr) minmax(60px,auto)}#pageResearch .inv dd{max-width:150px;overflow-wrap:anywhere}
 .research-graph{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:var(--bg);margin:12px 0}
 .research-graph svg{display:block;width:100%;min-width:280px;min-height:220px}.research-graph [role=button]{cursor:pointer}.research-graph [role=button]:focus{outline:none}.research-graph [role=button]:focus path,.research-graph [role=button]:focus circle{stroke:var(--ink);stroke-width:4}

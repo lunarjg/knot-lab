@@ -5,6 +5,14 @@ started from, were built by an earlier Codex-based development process.
 The subsequent entries document the continued development work. Entries without
 version tags remain development notes.
 
+## Quieter interface chrome (Claude Code, unreleased)
+
+- Diagram properties such as Alternating diagram and A-adequate are quiet text with a status dot instead of tinted pills. A property that holds has an accent dot and ink text; one that does not is muted.
+- Native controls follow the theme: in dark mode checkboxes, range tracks and scrollbars were drawn light.
+- One title weight of 600 instead of 700, no tight tracking on the 18px app name, and the stray 13.5px and 11.5px sizes moved onto the 12/14px scale.
+- Buttons, text fields and inspector tabs share one 10px corner radius. Gaps in the toolbar dock, file actions, tabs and button rows are on the 4px scale, and the full-screen view menu rows match the 44px touch height used everywhere else.
+- "writhe w(D)" in the inspector reads "Writhe w(D)", like its neighbours. Refresh the offline cache.
+
 ## v21 — Reduce drag catch-up delay (2026-10-27)
 
 - Keep the original drag trajectory while skipping impossible crossing matches and redundant arc-length calculations. Copy trusted rollback buffers only for validated drag state; preserve standalone callers' geometry refresh behavior.
