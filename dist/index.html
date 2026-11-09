@@ -2198,11 +2198,12 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function positionMenu() {
     const m = $('selmenu'); if (m.hidden) return;
     const mw = m.offsetWidth, mh = m.offsetHeight, dockH = dockClearance();
-    let cx, top, bottom, side = 'none', hx = null;
-    if (sel) { const b = selBox(); cx = (b.x0 + b.x1) / 2 * view.s + view.ox; top = b.y0 * view.s + view.oy; bottom = b.y1 * view.s + view.oy; const h = rotateHandlePos(); side = h.side; hx = h.x; }
+    let cx, top, bottom, side = 'none', hx = null, hy = null;
+    if (sel) { const b = selBox(); cx = (b.x0 + b.x1) / 2 * view.s + view.ox; top = b.y0 * view.s + view.oy; bottom = b.y1 * view.s + view.oy; const h = rotateHandlePos(); side = h.side; hx = h.x; hy = h.y; }
     else { cx = pasteAt.x * view.s + view.ox; top = bottom = pasteAt.y * view.s + view.oy; }
     let x = Math.max(8, Math.min(W - mw - 8, cx - mw / 2)), y;
-    const above = top - mh - (side === 'top' ? 58 : 14), below = Math.max(dockH, bottom + (side === 'bottom' ? 58 : 14));
+    // below the rotate handle where it sits, which the dock can push lower than the selection
+    const above = top - mh - (side === 'top' ? 58 : 14), below = side === 'bottom' ? hy + 28 : Math.max(dockH, bottom + 14);
     if (above >= dockH) y = above;
     else if (below + mh <= H - 30) y = below;
     else {
