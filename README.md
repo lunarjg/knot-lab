@@ -42,7 +42,7 @@ python3 -m http.server 8000 --directory dist
 
 Open `http://localhost:8000` in a browser. Use HTTPS or localhost for service-worker offline access; opening the HTML file directly does not enable the service worker. Home-screen installation depends on browser support.
 
-For other static hosting providers, publish the contents of `dist` at the site root. Update the cache name in `dist/sw.js` when changing application assets.
+For other static hosting providers, publish the contents of `dist` at the site root. Update the cache name in `dist/sw.js` when changing application assets. The service worker adds the site's scope to that name, so two copies of the app on one origin, such as a fork and the original, each clear only their own old caches.
 
 ## Usage
 
@@ -63,7 +63,7 @@ Display defaults: orientation arrows are **off** and the background grid is **on
 
 The lasso takes either shape: **Freehand** traces a loop around what you want, **Rectangle** just drags a box. The shape is independent of the Whole curves / Region choice, so all four combinations work.
 
-Selections made with the lasso can be moved (drag inside the box), rotated (the handle above it) and resized (the grip at the bottom-right corner). Resizing is uniform — a non-uniform scale would distort the strands without making the diagram easier to work with — and keeps the selection centred, so the diagram grows in place. Like moving and rotating, the whole resize is one undo step.
+Selections made with the lasso can be moved (drag inside the box), rotated (the handle above it) and resized (the grip at the bottom-right corner). Resizing is uniform — a non-uniform scale would distort the strands without making the diagram easier to work with — and keeps the selection centred, so the diagram grows in place. Like moving and rotating, the whole resize is one undo step. The handles and the Copy, Cut and Delete menu stay on the canvas and out from under the floating toolbar, also on a short landscape phone screen and when the selection is scrolled out of view.
 
 PD input accepts `[[a,b,c,d], ...]` or `PD[X[a,b,c,d], ...]`. The first label is the incoming understrand; the remaining labels proceed counterclockwise. Each arc label must appear twice. Import supports up to 80 crossings. If a layout is too crowded to construct reliably, an error is shown and the existing diagram is preserved. Crossing-free components cannot be represented by PD code alone.
 

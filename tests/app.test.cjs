@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const html=fs.readFileSync('dist/index.html','utf8');
 function boot(saved,narrow=true,Worker,preferences,storage,MessageChannel){
- const arcs=[],paths=[],texts=[],fills=[],strokes=[],paints=[],all=[],ids=new Map(),listeners={},rafs=[],timers=new Map(),store=new Map(saved?[[JSON.parse(saved).format==='knot-lab-workspace'?'knot-lab:workspace':'knot-lab:autosave',saved]]:[]);let tid=0,clock=1000;
+ const resizers=[],arcs=[],paths=[],texts=[],fills=[],strokes=[],paints=[],all=[],ids=new Map(),listeners={},rafs=[],timers=new Map(),store=new Map(saved?[[JSON.parse(saved).format==='knot-lab-workspace'?'knot-lab:workspace':'knot-lab:autosave',saved]]:[]);let tid=0,clock=1000;
  if(preferences !== undefined)store.set('knot-lab:preferences',preferences);
  class El{
   constructor(tag='div',attrs={}){this.tagName=tag.toUpperCase();this.attrs=attrs;this.id=attrs.id||'';this.dataset={};Object.entries(attrs).forEach(([k,v])=>{if(k.startsWith('data-'))this.dataset[k.slice(5)]=v;});this.checked='checked'in attrs;this.hidden='hidden'in attrs;this.value=attrs.value||'';this.style={setProperty(k,v){this[k]=v}};this.textContent='';this.children=[];this.events={};const classes=new Set((attrs.class||'').split(' '));this.classList={add:c=>classes.add(c),remove:c=>classes.delete(c),toggle:(c,v)=>v?classes.add(c):classes.delete(c),contains:c=>classes.has(c)};}
@@ -14,13 +14,13 @@ function boot(saved,narrow=true,Worker,preferences,storage,MessageChannel){
  }
  for(const match of html.matchAll(/<([a-z]+)\b([^>]*)>/g)){const attrs={};for(const a of match[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g))attrs[a[1]]=a[2]||'';const el=new El(match[1],attrs);all.push(el);if(el.id)ids.set(el.id,el);}
  const doc={body:new El('body'),documentElement:new El('html'),activeElement:null,visibilityState:'visible',getElementById:id=>ids.get(id)||null,createElement:t=>new El(t),querySelectorAll:q=>all.filter(e=>q==='[data-tool]'?e.dataset.tool:q==='.views button'?e.dataset.view:q==='#lassoModes button'?e.dataset.lasso:q==='#lassoShapes button'?e.dataset.shape:q==='#eraseModes button'?e.dataset.erase:false),addEventListener:(k,f)=>(listeners[k]??=[]).push(f)};
- const context={console,Worker,document:doc,navigator:{},location:{protocol:'https:'},performance:{now:()=>clock},MessageChannel,AbortController,File,Blob,URL,ResizeObserver:class{observe(){}},getComputedStyle:()=>({getPropertyValue:n=>n==='--sans'?'sans-serif':n}),localStorage:storage||{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},requestAnimationFrame:f=>{rafs.push(f);return rafs.length},cancelAnimationFrame:()=>{},setTimeout:(f,ms)=>{timers.set(++tid,{f,ms});return tid},clearTimeout:id=>timers.delete(id),addEventListener:(k,f)=>(listeners[k]??=[]).push(f),matchMedia:q=>({matches:q.includes('max-width')&&narrow,addEventListener(){}}),confirm:()=>true,innerWidth:narrow?768:1400,devicePixelRatio:2};context.window=context;context.globalThis=context;
+ const context={console,Worker,document:doc,navigator:{},location:{protocol:'https:'},performance:{now:()=>clock},MessageChannel,AbortController,File,Blob,URL,ResizeObserver:class{constructor(f){resizers.push(f)}observe(){}},getComputedStyle:()=>({getPropertyValue:n=>n==='--sans'?'sans-serif':n}),localStorage:storage||{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},requestAnimationFrame:f=>{rafs.push(f);return rafs.length},cancelAnimationFrame:()=>{},setTimeout:(f,ms)=>{timers.set(++tid,{f,ms});return tid},clearTimeout:id=>timers.delete(id),addEventListener:(k,f)=>(listeners[k]??=[]).push(f),matchMedia:q=>({matches:q.includes('max-width')&&narrow,addEventListener(){}}),confirm:()=>true,innerWidth:narrow?768:1400,devicePixelRatio:2};context.window=context;context.globalThis=context;
  vm.createContext(context);vm.runInContext(fs.readFileSync('dist/pd-import.js','utf8'),context);
  for(const match of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)){if(match[1]==='./pd-import.js')continue;vm.runInContext(match[1]?fs.readFileSync('dist/'+match[1].replace('./',''),'utf8'):match[2],context);}
  // Virtual display time advances between frames, not with CI CPU speed.
  function step(){const f=rafs.shift();if(f){clock+=1000/60;f(clock);}}
  function flush(){let n=0;while(rafs.length&&n++<200)step();assert(n<200,'Animation did not stop');}
- flush();return {ctx:context,doc,ids,store,timers,arcs,paths,texts,fills,strokes,paints,flush,step,advance:ms=>{clock+=ms;},fire:(el,name,event)=>{for(const f of el.events[name]||[])f(event)},
+ flush();return {ctx:context,doc,ids,resize:()=>resizers.forEach(f=>f()),store,timers,arcs,paths,texts,fills,strokes,paints,flush,step,advance:ms=>{clock+=ms;},fire:(el,name,event)=>{for(const f of el.events[name]||[])f(event)},
   key:(type,props)=>{for(const f of listeners[type]||[])f({target:doc.body,preventDefault(){},stopPropagation(){},...props})}};
 }
 const t=boot(),lab=t.ctx.knotLab,pd='[[1,4,2,5],[3,6,4,1],[5,2,6,3]]';
@@ -267,13 +267,16 @@ console.log('Full screen hides the header, the tabs, the view bar and the inspec
  const p=boot(),api=p.ctx.knotLab;api.importPD('[[1,5,2,4],[3,1,4,6],[5,3,6,2]]');
  const s=api.serialize();s.open=[[[10,10],[60,40]]];api.openTab(api.deserialize(s),'with open');p.flush();
  const html=p.ids.get('flags').innerHTML;
- assert(html.includes('<span class="flag on">Alternating diagram</span>'),html);
- assert(/<span class="flag note">Open curves excluded from calculations: 1<\/span>/.test(html),html);
+ assert(html.includes('<span role="listitem" class="flag on">Alternating diagram</span>'),html);
+ // a screen reader hears them as a list with a count, not as run-on text
+ assert.equal(p.ids.get('flags').attrs.role,'list');assert.equal(p.ids.get('adFlags').attrs.role,'list');
+ assert.equal(html.match(/<span /g).length,html.match(/<span role="listitem" /g).length,html);
+ assert(/<span role="listitem" class="flag note">Open curves excluded from calculations: 1<\/span>/.test(html),html);
  assert(!/class="flag (on )?(false|true)/.test(html),'no stray boolean in the class list');
  // A property that fails keeps the plain class, with neither the on nor the note look.
  api.openTab(vm.runInContext('KC.fromCurves3D(KC.braidCurves([1,2,1,2]),440)',p.ctx),'mixed');p.flush();
  const mixed=p.ids.get('flags').innerHTML;
- assert(mixed.includes('<span class="flag">Non-alternating diagram</span>'),mixed);
+ assert(mixed.includes('<span role="listitem" class="flag">Non-alternating diagram</span>'),mixed);
 }
 console.log('Diagram flags tell a property that holds from a note: PASS');
 
@@ -837,6 +840,47 @@ console.log('Separation distance is adjustable, and separated crossings keep a r
  assert(span().w<big.w*0.7,'Dragging the handle inward must shrink the selection');
 }
 console.log('The lasso resizes a selection, uniformly and in place, with one undo step: PASS');
+// Handles and the selection menu stay on the canvas and clear of the dock. On
+// a landscape phone the canvas is about 190 px tall and the dock covers the
+// middle 134 px of it, so beside the dock the top must stay usable.
+{
+ const p=boot(),api=p.ctx.knotLab,canvas=p.ids.get('cv'),menu=p.ids.get('selmenu');
+ menu.offsetWidth=200;menu.offsetHeight=40;
+ let H=200;const rect=()=>({left:0,top:0,width:768,height:H});
+ p.ids.get('wrap').getBoundingClientRect=rect;canvas.getBoundingClientRect=rect;p.resize();
+ p.doc.querySelectorAll('[data-tool]').find(e=>e.dataset.tool==='lasso').click();
+ const ev=(x,y,type)=>({pointerType:'mouse',pointerId:78,clientX:x,clientY:y,button:0,buttons:type==='pointerup'?0:1,type,preventDefault(){}});
+ // the harness dock spans x 0..400 and ends at y 128 with the lasso options open
+ const select=(x0,y0,x1,y1)=>{
+  const d=api.serialize();d.comps=[[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]];
+  api.openTab(api.deserialize(d),'edge'+x0);api.view.s=1;api.view.ox=0;api.view.oy=0;
+  const ring=[[x0-30,y0-30],[x1+30,y0-30],[x1+30,y1+30],[x0-30,y1+30],[x0-30,y0-30]];
+  p.fire(canvas,'pointerdown',ev(...ring[0],'pointerdown'));
+  for(const q of ring.slice(1))p.fire(canvas,'pointermove',ev(...q,'pointermove'));
+  p.fire(canvas,'pointerup',ev(...ring[4],'pointerup'));p.flush();
+  assert(api.__sh(),'The lasso must select the square');
+ };
+ const onCanvas=(h,what)=>assert(h.y>=0&&h.y<=H-34,`${what} at y=${h.y} is off a ${H}px canvas`);
+ // beside the dock the rotate handle can sit above a selection near the top
+ select(520,70,640,120);
+ assert.equal(api.__h().side,'top','Beside the dock the rotate handle goes above the selection');
+ onCanvas(api.__h(),'Rotate handle');onCanvas(api.__sh(),'Resize handle');
+ // the menu's corner fallback lands under the dock's span, so it must clear it
+ p.fire(canvas,'pointerdown',ev(580,95,'pointerdown'));p.fire(canvas,'pointerup',ev(580,95,'pointerup'));
+ assert(!menu.hidden,'A tap inside the selection opens the menu');
+ const mx=parseFloat(menu.style.left),my=parseFloat(menu.style.top);
+ assert(mx>424||my>=128,`The menu at (${mx}, ${my}) overlaps the dock`);
+ assert(my>=0&&my+40<=H,`The menu at y=${my} is off a ${H}px canvas`);
+ // a selection panned below the canvas keeps its handles and menu on it
+ H=400;p.resize();api.view.oy=500;p.resize();
+ onCanvas(api.__h(),'Rotate handle of an offscreen selection');onCanvas(api.__sh(),'Resize handle of an offscreen selection');
+ const oy=parseFloat(menu.style.top);
+ assert(oy>=0&&oy+40<=H,`The menu at y=${oy} is off a ${H}px canvas`);
+ // a canvas shorter than the dock still keeps the handles on it
+ H=150;p.resize();api.view.oy=0;select(100,40,300,100);
+ onCanvas(api.__h(),'Rotate handle on a short canvas');onCanvas(api.__sh(),'Resize handle on a short canvas');
+}
+console.log('Selection handles and menu stay on the canvas and clear of the dock: PASS');
 
 // Display defaults, and Clear all reachable from the eraser's own options bar.
 {

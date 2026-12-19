@@ -1,5 +1,7 @@
 'use strict';
-const CACHE='knot-lab-v56-quiet-chrome';
+// The name ends with the scope: copies of the app on one origin (a fork, a
+// preview) share cache storage, and each must clear only its own old caches.
+const CACHE='knot-lab-v57-own-caches '+self.registration.scope;
 const FILES=['./','./index.html','./pd-import.js','./knot-core.js','./seifert.js','./graph-blocks.js','./research-analysis.js','./research-dataset.js','./research-ui.js','./research-worker.js','./research.css','./research.html','./invariants.js','./invariants-worker.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -15,7 +17,7 @@ self.addEventListener('install',event=>{
   })());
 });
 self.addEventListener('activate',event=>{
-  event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('knot-lab-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());
+  event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE&&key.startsWith('knot-lab-')&&(key.endsWith(' '+self.registration.scope)||!key.includes(' ')))await caches.delete(key);await self.clients.claim();})());
 });
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);

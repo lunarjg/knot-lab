@@ -5,6 +5,14 @@ started from, were built by an earlier Codex-based development process.
 The subsequent entries document the continued development work. Entries without
 version tags remain development notes.
 
+## Selection handles, offline caches and property lists (Claude Code, unreleased)
+
+- The floating toolbar only covers the middle of the canvas top, and the selection handles and menu now avoid it only where they overlap it sideways. On a landscape phone the canvas is about 190px tall and the toolbar takes 134px of it, so beside the toolbar the rotate handle can again sit above a selection instead of being pushed into the middle.
+- Handles and the selection menu stay on the canvas. A canvas shorter than the toolbar pushed the resize handle below its bottom edge (y 156 on a 150px canvas), and a selection scrolled below the canvas left its rotate handle and menu off screen (y 530 and 472 on a 400px canvas). When the canvas is too short for both, staying on it wins over clearing the toolbar.
+- When there is no room above or below a selection, the menu parks in a lower corner clear of the toolbar. On a 200px canvas it sat at y 126, 2px over the toolbar's edge.
+- The offline cache name ends with the site's scope (`knot-lab-v57-own-caches https://…/`). Each copy of the app on one origin, such as a fork or preview on the same github.io account, used to delete every other copy's offline cache on activation; now it deletes only its own old caches and names from before this change.
+- The property lists under the diagram quantities and the alternating decomposition are announced as lists with a count by screen readers, instead of as run-on text.
+
 ## Quieter interface chrome (Claude Code, unreleased)
 
 - Diagram properties such as Alternating diagram and A-adequate are 13px text with a status dot instead of tinted pills. A property that holds has a filled accent dot and ink text; one that does not has a hollow ring and muted text, so the two differ in shape as well as colour. Notes such as "Open curves excluded from calculations" and "Disconnected pieces" have no dot, and a decomposition genus that disagrees with g<sub>T</sub>(D) is shown in the warning colour. The dot keeps its size and stays beside the first line when a label wraps.
