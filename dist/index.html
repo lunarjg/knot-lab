@@ -401,7 +401,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <dt>Seifert circles s(D)</dt><dd id="vs">0</dd>
         <dt>Canonical Seifert surface genus</dt><dd id="vg">0</dd>
       </dl>
-      <div class="flags" id="flags"></div>
+      <div class="flags" id="flags" role="list"></div>
     </section>
     <section>
       <h2>Alternating decomposition</h2>
@@ -412,7 +412,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <dt>Graph G</dt><dd id="adGraph">&mdash;</dd>
         <dt>g<sub>T</sub>(G) from G alone</dt><dd id="adGenus">&mdash;</dd>
       </dl>
-      <div class="flags" id="adFlags"></div>
+      <div class="flags" id="adFlags" role="list"></div>
       <figure class="adgraph" id="adGraphView" hidden></figure>
       <p class="small" id="adNote">Draw a closed diagram to decompose it.</p>
       <details class="small">
@@ -2139,21 +2139,21 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     const m = sel.xf;
     sel.xf = { a: k * m.a, b: k * m.b, c: k * m.c, d: k * m.d, e: k * (m.e - cx) + cx, f: k * (m.f - cy) + cy };
   }
-  // How far down the canvas the floating dock reaches, plus a margin. It is
-  // measured: its height follows the tool options, and full screen moves it
-  // down below the view menu, where a fixed allowance put handles under it.
-  function dockClearance() {
-    const d = $('dock').getBoundingClientRect(), c = cv.getBoundingClientRect();
-    return d.top + d.height - c.top + 16;
+  // How far down the canvas something spanning x0..x1 must sit to clear the
+  // floating dock, plus a margin. It is measured: its height follows the tool
+  // options, and full screen moves it below the view menu. The dock is centered,
+  // so beside it the top of the canvas is free, which is most of a short
+  // landscape phone canvas where the dock takes 134 of about 190 px.
+  function dockClearance(x0, x1 = x0) {
+    const d = $('dock').getBoundingClientRect(), c = cv.getBoundingClientRect(), l = d.left - c.left;
+    return x1 < l - 24 || x0 > l + d.width + 24 ? 12 : d.top + d.height - c.top + 16;
   }
   // screen position of the resize handle: just outside the selection's
-  // bottom-right corner, kept clear of the dock and the canvas edges
+  // bottom-right corner, kept clear of the dock and on the canvas; when the
+  // canvas is too short for both, staying on it wins
   function scaleHandlePos() {
-    const b = selBox(), dockH = dockClearance();
-    return {
-      x: Math.max(24, Math.min(W - 24, b.x1 * view.s + view.ox + 20)),
-      y: Math.max(dockH + 12, Math.min(H - 34, b.y1 * view.s + view.oy + 20))
-    };
+    const b = selBox(), x = Math.max(24, Math.min(W - 24, b.x1 * view.s + view.ox + 20));
+    return { x, y: Math.min(H - 34, Math.max(dockClearance(x) + 12, b.y1 * view.s + view.oy + 20)) };
   }
   function onScaleHandle(e) {
     if (!sel || sel.floating) return false;
@@ -2164,12 +2164,14 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function rotateHandlePos() {
     const b = selBox(), top = b.y0 * view.s + view.oy - 10, bottom = b.y1 * view.s + view.oy + 10;
     const x = Math.max(24, Math.min(W - 24, (b.x0 + b.x1) / 2 * view.s + view.ox));
-    const dockH = dockClearance();
-    if (top - 30 >= dockH) return { x, y: top - 30, side: 'top', edge: top };
+    const dockH = dockClearance(x);
+    if (top - 30 >= dockH && top - 30 <= H - 34) return { x, y: top - 30, side: 'top', edge: top };
     // below, but never under the dock when the selection itself runs under it
     const under = Math.max(dockH, bottom + 30);
     if (under <= H - 34) return { x, y: under, side: 'bottom', edge: bottom };
-    return { x: Math.min(W - 24, x + 40), y: Math.max(dockH, Math.min(H - 40, (top + bottom) / 2)), side: 'inside', edge: Math.max(dockH, Math.min(H - 40, (top + bottom) / 2)) };
+    // beside the middle, pinned to the canvas when the selection is off it
+    const ix = Math.min(W - 24, x + 40), iy = Math.min(H - 40, Math.max(dockClearance(ix), (top + bottom) / 2));
+    return { x: ix, y: iy, side: 'inside', edge: iy };
   }
   function onRotateHandle(e) {
     if (!sel || sel.floating) return false;
@@ -2197,19 +2199,21 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   }
   function positionMenu() {
     const m = $('selmenu'); if (m.hidden) return;
-    const mw = m.offsetWidth, mh = m.offsetHeight, dockH = dockClearance();
+    const mw = m.offsetWidth, mh = m.offsetHeight;
     let cx, top, bottom, side = 'none', hx = null, hy = null;
     if (sel) { const b = selBox(); cx = (b.x0 + b.x1) / 2 * view.s + view.ox; top = b.y0 * view.s + view.oy; bottom = b.y1 * view.s + view.oy; const h = rotateHandlePos(); side = h.side; hx = h.x; hy = h.y; }
     else { cx = pasteAt.x * view.s + view.ox; top = bottom = pasteAt.y * view.s + view.oy; }
     let x = Math.max(8, Math.min(W - mw - 8, cx - mw / 2)), y;
+    const dockH = dockClearance(x, x + mw);
     // below the rotate handle where it sits, which the dock can push lower than the selection
     const above = top - mh - (side === 'top' ? 58 : 14), below = side === 'bottom' ? hy + 28 : Math.max(dockH, bottom + 14);
-    if (above >= dockH) y = above;
+    if (above >= dockH && above + mh <= H - 30) y = above;
     else if (below + mh <= H - 30) y = below;
     else {
-      // no room above or below: park the menu in a lower corner, away from the rotation handle
-      y = H - mh - 34;
+      // no room above or below: park the menu in a lower corner, away from the
+      // rotation handle, clear of the dock unless that would push it off the canvas
       x = hx !== null && hx > W / 2 ? 12 : W - mw - 12;
+      y = Math.max(8, Math.min(H - mh - 8, Math.max(dockClearance(x, x + mw), H - mh - 34)));
     }
     m.style.left = x + 'px'; m.style.top = y + 'px';
   }
@@ -2470,7 +2474,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     }
     if (a.k > 1) flags.push([`Disconnected pieces: ${a.k}`, 'note']);
     if (S.open.length) flags.push([`Open curves excluded from calculations: ${S.open.length}`, 'note']);
-    $('flags').innerHTML = flags.map(([t, on]) => `<span class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
+    $('flags').innerHTML = flags.map(([t, on]) => `<span role="listitem" class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
     let pdText = '';
     if (a.c) { pdText = '[' + a.pd.map(x => '[' + x.join(',') + ']').join(',') + ']'; if (a.free) pdText += `\n# Components without crossings omitted from PD code: ${a.free}`; }
     $('pd').value = S.comps.length ? (pdText || 'No crossings') : '';
@@ -2646,7 +2650,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     if (d.alternating) flags.push(['Alternating: G is one vertex per piece', true]);
     if (cycle) flags.push([`G is the doubled cycle C\u00b2 of length ${cycle}`, true]);
     if (info.genus !== null) flags.push([info.genus === analysis.gT ? 'Agrees with g\u209c(D)' : `Disagrees with g\u209c(D) = ${fmt(analysis.gT)}`, info.genus === analysis.gT || 'warn']);
-    $('adFlags').innerHTML = flags.map(([t, on]) => `<span class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
+    $('adFlags').innerHTML = flags.map(([t, on]) => `<span role="listitem" class="flag${on === true ? ' on' : on ? ' ' + on : ''}">${t}</span>`).join('');
     $('adNote').textContent = d.alternating
       ? 'No nonalternating edges, so there are no decomposition curves and G is a single vertex for each connected piece of D.'
       : `${plural(g.curves, 'curve')} bound ${plural(d.regions.length, 'alternating region')}. Switch the view above the canvas to Alt. decomposition to see them.`;
